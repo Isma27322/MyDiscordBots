@@ -1,0 +1,121 @@
+# --- REUSABLE HELPER FUNCTION ---
+# This function contains all the logic for contacting an n8n webhook.
+# Both of our commands will use this to avoid repeating code.
+"""async def execute_n8n_workflow(interaction: discord.Interaction, webhook_url: str, user_data: str):
+    "/""
+    A reusable function to handle the interaction with an n8n webhook.
+    "/""
+    print(f"Executing workflow for user {interaction.user.name} at URL: {webhook_url}")
+    await interaction.response.defer() # Defer immediately
+
+    try:
+        payload_to_n8n = {
+            'userId': interaction.user.id,
+            'userName': interaction.user.name,
+            'input': user_data
+        }
+        print(f"Sending payload: {payload_to_n8n}")
+
+        response_from_n8n = requests.post(webhook_url, json=payload_to_n8n)
+        response_from_n8n.raise_for_status()
+
+        n8n_data = response_from_n8n.json()
+        # We look for 'replyMessage' by default, which our Gemini workflow will provide.
+        reply_message = n8n_data.get("replyMessage", "Workflow processed, but no reply message was configured.")
+        print(f"Received reply: '{reply_message}'")
+
+        # Discord has a 2000 character limit for messages.
+        if len(reply_message) > 2000:
+            reply_message = reply_message[:1997] + "..."
+
+        await interaction.followup.send(reply_message)
+
+    except requests.exceptions.RequestException as e:
+        print(f"Error connecting to n8n: {e}")
+        await interaction.followup.send("Sorry, there was an error connecting to the workflow.")
+    except Exception as e:
+        print(f"An unexpected error occurred: {e}")
+        await interaction.followup.send("An unexpected error occurred.")
+"""
+
+
+
+
+"""@bot.tree.command(name="add_role", description="add any role to someone")
+@app_commands.describe(user="What user would you like to add the role too?")
+@app_commands.describe(role="What role would you like to add?")
+async def add_role(interaction: discord.Interaction, user: discord.Member, role: discord.Role):
+    await interaction.response.defer(ephemeral=True)
+
+    await user.add_roles(role)
+
+    await interaction.followup.send(f"Added the {role.name}, to {user.mention}", ephemeral=True)"""
+
+
+
+
+
+"""@bot.tree.command(name="say", description="Make the bot say something in a channel")
+@app_commands.describe(thing_to_say="what should I say?")
+@app_commands.describe(channel="where should I send the message?")
+@app_commands.guild_only()
+async def say(interaction: discord.Interaction, thing_to_say: str, channel: discord.TextChannel):
+  await interaction.response.send_message("The message is sent", ephemeral=True)
+  await channel.send(thing_to_say)"""
+
+
+
+"""@bot.tree.command(name="test", description="Create the roles!")
+@app_commands.guild_only()
+async def test(interation: discord.Interaction):
+  if interation.user.id == 798267958270099557:
+    await interation.response.send_message("Hello my creator " + interation.user.mention + "!")
+  elif interation.user.id == 259145330652610560:
+    await interation.response.send_message("Hello my owner " + interation.user.mention + "!")
+  else:
+    await interation.response.send_message("Hello "+ interation.user.mention + "!")
+
+
+@bot.tree.command(name="set_permisions", description="Set the permision of the channel!")
+@app_commands.guild_only()
+@app_commands.describe(channel="What is the channel you would like to change it for?")
+async def set_permisions(interation: discord.Interaction, channel: discord.TextChannel):
+  if interation.user.id != 798267958270099557 and interation.user.id != 259145330652610560:
+    await interation.response.send_message("Sorry you are not allowed to run this command", ephemeral=True)
+    return
+
+  guild = interation.guild
+
+  verified_role = discord.utils.get(guild.roles, name="Verified")
+
+  def_perms = discord.PermissionOverwrite(view_channel=False, send_messages=False, read_message_history=False)
+  ver_perms = discord.PermissionOverwrite(view_channel=True, send_messages=False, read_message_history=True)
+
+  await channel.set_permissions(guild.default_role, overwrite=def_perms)
+  await channel.set_permissions(verified_role, overwrite=ver_perms)
+
+  await interation.response.send_message("Done!", ephemeral=True)
+
+
+@bot.tree.command(name="add_role", description="add a role to a user")
+@app_commands.guild_only()
+@app_commands.describe(member="What member would you like to add the verifed role too?")
+async def set_permisions(interation: discord.Interaction, member: discord.Member):
+  if interation.user.id != 798267958270099557 and interation.user.id != 259145330652610560:
+    await interation.response.send_message("Sorry you are not allowed to run this command", ephemeral=True)
+    return
+
+  guild = interation.guild
+
+  role_name = "Verified"
+
+  if role_name:
+    role = discord.utils.get(guild.roles, name=role_name)
+    if role:
+      try:
+        await member.add_roles(role)
+        print(f"Assigned role '{role.name}' to {member.name}")
+      except discord.HTTPException as e:
+        print(f"Error assigning role: {e}")
+    else:
+      print(f"Role '{role_name}' not found on the server.")"""
